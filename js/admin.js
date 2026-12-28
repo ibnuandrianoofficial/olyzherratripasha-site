@@ -92,7 +92,7 @@ function show(){
  if(info.customCV)el.querySelector('#autoCV').onclick=()=>applyCV(false)
 
  }else if(tab==='account'){
- el.innerHTML='<form class="card"><label>Email admin<input class="form-control" name="user" required value="'+esc(info.user)+'"></label><label>Kata sandi saat ini<input type="password" name="current" class="form-control" required autocomplete="current-password"></label><label>Kata sandi baru<input class="form-control" name="pass" type="password" minlength="12" required></label><button class="btn btn-primary">Perbarui akun</button></form>'
+ el.innerHTML='<form class="card"><label>Email admin<input class="form-control" name="user" required value="'+esc(info.user)+'"></label><label>Kata sandi saat ini<input type="password" name="current" class="form-control" required autocomplete="current-password"></label><label>Kata sandi baru<input class="form-control" name="pass" type="password" minlength="10" required></label><button class="btn btn-primary">Perbarui akun</button></form>'
  el.querySelector('form').onsubmit=async e=>{e.preventDefault();try{await api('account',Object.fromEntries(new FormData(e.target)));await enter();say('Akun diperbarui.')}catch(e){say(e)}}
  }else if(tab==='profile'){editor(db.profile);profilePortrait(el,db)}
  else{
