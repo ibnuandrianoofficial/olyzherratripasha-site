@@ -1,20 +1,14 @@
-const LIVE_KEY='zyraa'
-const LOCAL=location.hostname==='127.0.0.1'
-const HOSTS=LOCAL?[location.origin]:['https://ibnuandriano.com','https://portofolio-ibnuandriano.up.railway.app']
-let BASE=HOSTS[0]+'/live/'+LIVE_KEY+'/',currentRevision
+const BASE='https://zyraa-id-admin.ibnuandrianoofficial.workers.dev/'
+let currentRevision
 async function liveData(){
- for(const host of HOSTS){
-  try{
-   const r=await fetch(host+'/live/'+LIVE_KEY+'/site.json',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout?.(9000)})
-   if(!r.ok)continue
-   const {site,revision}=await r.json()
-   if(!site?.profile)continue
-   BASE=host+'/live/'+LIVE_KEY+'/'
-   currentRevision=revision
-   if(site.profile.avatar)site.profile.avatar=host+site.profile.avatar
-   return site
-  }catch{}
- }
+ for(let n=0;n<2;n++)try{
+ const r=await fetch(BASE+'site.json',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout?.(10000)})
+ if(!r.ok)continue
+ const {site,revision}=await r.json()
+ currentRevision=revision
+ if(site.profile.original)document.getElementById('heroAvatar')?.classList.add('original-portrait')
+ return site
+ }catch{}
  const box=document.createElement('section')
  box.className='card container';box.style.marginTop='96px'
  box.innerHTML='<h2>Data belum dapat dimuat</h2><p>Periksa koneksi internet lalu coba lagi.</p><a href="admin.html">Admin</a> · <a href="">Muat ulang</a>'
@@ -27,7 +21,7 @@ async function refreshIfNeeded(){
 }
 window.addEventListener('focus',refreshIfNeeded)
 document.addEventListener('visibilitychange',refreshIfNeeded)
-setInterval(refreshIfNeeded,5000)
+setInterval(refreshIfNeeded,10000)
 function displayProfile(d){
  const p=d.profile; p.visibility={...p.visibility}
  if(/^Oly( Zherra Tripasha)?$/i.test(p.nama))p.nama='Zyraa'

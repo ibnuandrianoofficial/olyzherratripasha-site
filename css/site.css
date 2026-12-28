@@ -788,3 +788,9 @@ body:has(.modal-overlay.open){overflow:hidden}
  .hero-grid:has(.portrait.hidden) .intro{width:100%;max-width:715px;margin:auto}.hero-grid:has(.portrait.hidden){justify-items:center}.hero-grid:has(.portrait.hidden) .hero-summary{max-width:100%}
 
 @media(max-width:520px){.endbar{gap:12px!important;flex-wrap:wrap}.endbar a{font-size:13px}.endbar #copyUrlBtn{display:none}}
+
+.frame img.original-portrait{filter:url(#portrait-key) saturate(.9)}
+.admin-domain{color:var(--text-muted);font-size:.86rem;overflow-wrap:anywhere}
+.admin-content,.intro,.hero-grid>*,.card,.admin-main{min-width:0;overflow-wrap:anywhere}
+.frame img{max-width:100%;object-fit:cover}
+@media(max-width:640px){.admin-content input,.admin-content textarea,.admin-content select,#adminLoginWrap input{font-size:16px;max-width:100%}.admin-content .btn{white-space:normal}.hero-summary{text-wrap:pretty}.frame small{font-size:9px}.admin-topbar{flex-wrap:wrap;height:auto}.admin-content .grid-3:not(.dashboard-stats){grid-template-columns:1fr}}
