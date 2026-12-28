@@ -1,3 +1,4 @@
+if(window.top!==window.self){document.body.replaceChildren();throw Error('Buka halaman admin secara langsung.')}
 const $=s=>document.querySelector(s),el=$('#adminContent'),login=$('#adminLoginWrap'),shell=$('#adminShell')
 let db,info,tab='overview'
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -56,7 +57,15 @@ function show(){
 
  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab))
  $('#adminTitle').textContent=$('[data-tab="'+tab+'"]').textContent
- if(tab==='orders'){studio(el,db.services,info.orders,async orders=>{await api('orders',{orders});info.orders=orders},false)}
+ if(tab==='design'){const before=structuredClone(db.profile.design?.show||{});editAppearance(el,db.profile,async()=>{
+ try{
+ const design=db.profile.design
+ const involvesCV=['cvPhone','cvAddress','github','linkedin','email'].some(k=>(design.show[k]!==false)!==(before[k]!==false))
+ if(involvesCV&&!info.customCV){await save();return}
+ await api('design',{design});show();$('#adminTitle').textContent+=' ✓ Tersimpan'
+ }catch(e){say(e)}
+ })}
+ else if(tab==='orders'){studio(el,db.services,info.orders,async orders=>{await api('orders',{orders});info.orders=orders},false)}
  else if(tab==='overview'){
  el.innerHTML='<div class="grid-3 dashboard-stats">'+[[info.views,'Halaman dibuka'],[db.projects.length,'Portofolio'],[info.messages.length,'Pesan']].map(([n,label])=>'<div class="card stat-card"><strong>'+n+'</strong>'+label+'</div>').join('')+'</div><br><article class="card"><h3>Cadangan konten</h3><p>Cadangan berisi konten dan media, kecuali unggahan CV. Simpan PDF asli secara terpisah. Pesan dan akun tidak disertakan.</p><br><a id="export" class="btn btn-primary" download="Konten-Zyraa.json">Unduh JSON</a><br><br><label>Pulihkan konten dari cadangan JSON milik Anda <input id="restore" type="file" accept=".json"></label></article>'
  el.insertAdjacentHTML('afterbegin','<div class="adminwelcome"><span class="eyebrow">Dashboard Zyraa</span><h1>Kelola portofolio</h1><p>Perubahan tersimpan langsung di olyzherratripasha.my.id.</p><div class="quick"><button class="btn btn-primary" data-open="pdf">CV &amp; unggahan</button><button class="btn btn-outline" data-open="experience">Pengalaman kerja</button><button class="btn btn-outline" data-open="profile">Profil &amp; foto</button><button class="btn btn-outline" data-open="orders">Pesanan studio</button></div></div>')
@@ -159,3 +168,4 @@ recovery.querySelector('form').onsubmit=async e=>{
 
 
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+

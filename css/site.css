@@ -794,3 +794,20 @@ body:has(.modal-overlay.open){overflow:hidden}
 .admin-content,.intro,.hero-grid>*,.card,.admin-main{min-width:0;overflow-wrap:anywhere}
 .frame img{max-width:100%;object-fit:cover}
 @media(max-width:640px){.admin-content input,.admin-content textarea,.admin-content select,#adminLoginWrap input{font-size:16px;max-width:100%}.admin-content .btn{white-space:normal}.hero-summary{text-wrap:pretty}.frame small{font-size:9px}.admin-topbar{flex-wrap:wrap;height:auto}.admin-content .grid-3:not(.dashboard-stats){grid-template-columns:1fr}}
+
+.dashboard{--identity:#f4acbb}
+#adminLoginWrap{background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--identity) 12%,transparent),transparent 60%);min-height:100svh!important}
+#adminLoginWrap>.card{padding:clamp(20px,5vw,34px);border-radius:20px;border-top:3px solid var(--identity)}
+.login-badge{display:inline-grid;place-items:center;min-width:56px;height:48px;padding:0 14px;border-radius:14px;background:var(--identity);font-weight:800;letter-spacing:1px;color:#11171b;margin-bottom:14px}
+#adminLoginWrap h1{font-size:25px;letter-spacing:-.6px}
+.login-sub,.design-form p{color:var(--text-muted);font-size:14px;line-height:1.6}
+.admin-domain{padding:9px 10px;border-radius:8px;background:var(--bg-alt);font:600 13px/1.5 monospace;text-align:center;margin:0 0 18px}
+.dashboard .btn-primary,.dashboard .admin-nav-btn.active{background:var(--identity);color:#13171b;border-color:var(--identity)}
+.dashboard .admin-sidebar small{overflow-wrap:anywhere}
+.design-form .grid-2,.design-form select,.design-form p,.design-form hr{margin:16px 0}
+.design-form summary{cursor:pointer;font-weight:700}
+.design-form label{display:block;margin:14px 0;font-size:14px;line-height:1.5}
+.design-form .form-control{margin-top:6px}
+.design-form input[type=color]{width:64px;height:32px;border:0;margin-top:8px}
+.design-actions{position:sticky;bottom:0;padding:12px 0;background:var(--surface);display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:680px){.design-form .grid-2{grid-template-columns:1fr;gap:0}.dashboard .admin-sidebar{max-width:88vw}}

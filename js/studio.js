@@ -51,6 +51,7 @@ const root=document.querySelector('#sample')
 if(location.hash==='#3'){
  root.innerHTML='<h1>Pratinjau foto</h1><br><div class="grid-2"><img width="280" style="max-width:100%" alt="Foto profil" ><form class="card"><label>Kecerahan <input type="range" min="40" max="160" value="100"></label><br><label>Kontras <input type="range" min="40" max="160" value="100"></label><br><button class="btn btn-outline" type="reset">Atur ulang</button></form></div>'
  const pic=root.querySelector('img');if(db.profile.avatar){pic.src=db.profile.avatar}else{pic.remove();root.innerHTML='<p>Foto profil tidak dipublikasikan.</p>';return}const f=root.querySelector('form');function paint(){root.querySelector('img').style.filter='brightness('+f.elements[0].value+'%) contrast('+f.elements[1].value+'%)'}f.oninput=paint;f.onreset=()=>setTimeout(paint)
-}else{studio(root,db.services,[],async()=>{},true);if(location.hash==='#1')document.querySelector('#totals').scrollIntoView({block:'center'})}
+}else{studio(root,db.services.length?db.services:[{nama:'Pasfoto',harga:25000},{nama:'Cetak foto',harga:10000}],[],async()=>{},true);if(location.hash==='#1')document.querySelector('#totals').scrollIntoView({block:'center'})}
 })
+
 
