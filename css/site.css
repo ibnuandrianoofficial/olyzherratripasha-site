@@ -786,3 +786,5 @@ body:has(.modal-overlay.open){overflow:hidden}
 @media(min-width:961px){.admin-content{padding:35px 38px}.admin-content .stat-card{padding:22px}.admin-sidebar{scrollbar-width:thin}.admin-nav-btn{min-height:38px}}
 
  .hero-grid:has(.portrait.hidden) .intro{width:100%;max-width:715px;margin:auto}.hero-grid:has(.portrait.hidden){justify-items:center}.hero-grid:has(.portrait.hidden) .hero-summary{max-width:100%}
+
+@media(max-width:520px){.endbar{gap:12px!important;flex-wrap:wrap}.endbar a{font-size:13px}.endbar #copyUrlBtn{display:none}}

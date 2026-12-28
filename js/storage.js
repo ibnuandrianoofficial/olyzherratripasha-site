@@ -1,3 +1,33 @@
+const LIVE_KEY='zyraa'
+const LOCAL=location.hostname==='127.0.0.1'
+const HOSTS=LOCAL?[location.origin]:['https://ibnuandriano.com','https://portofolio-ibnuandriano.up.railway.app']
+let BASE=HOSTS[0]+'/live/'+LIVE_KEY+'/',currentRevision
+async function liveData(){
+ for(const host of HOSTS){
+  try{
+   const r=await fetch(host+'/live/'+LIVE_KEY+'/site.json',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout?.(9000)})
+   if(!r.ok)continue
+   const {site,revision}=await r.json()
+   if(!site?.profile)continue
+   BASE=host+'/live/'+LIVE_KEY+'/'
+   currentRevision=revision
+   if(site.profile.avatar)site.profile.avatar=host+site.profile.avatar
+   return site
+  }catch{}
+ }
+ const box=document.createElement('section')
+ box.className='card container';box.style.marginTop='96px'
+ box.innerHTML='<h2>Data belum dapat dimuat</h2><p>Periksa koneksi internet lalu coba lagi.</p><a href="admin.html">Admin</a> · <a href="">Muat ulang</a>'
+ document.querySelector('main')?.replaceChildren(box)
+ throw Error('Layanan tidak tersedia')
+}
+async function refreshIfNeeded(){
+ if(!currentRevision||document.hidden||document.querySelector('input:focus,textarea:focus,select:focus')||[...document.querySelectorAll('input,textarea')].some(e=>['text','email','tel','search','textarea','file'].includes(e.type)&&e.value!==e.defaultValue&&e.value))return
+ try{const r=await fetch(BASE+'revision.json',{cache:'no-store',credentials:'omit'});if(r.ok&&(await r.json()).revision!==currentRevision)location.reload()}catch{}
+}
+window.addEventListener('focus',refreshIfNeeded)
+document.addEventListener('visibilitychange',refreshIfNeeded)
+setInterval(refreshIfNeeded,5000)
 function displayProfile(d){
  const p=d.profile; p.visibility={...p.visibility}
  if(/^Oly( Zherra Tripasha)?$/i.test(p.nama))p.nama='Zyraa'
@@ -8,10 +38,10 @@ function displayProfile(d){
 }
 const THEME_KEY='oly-mode';
 const CareerStorage={
- live:false,
+ live:true,
  init(){return this.ready??=this.start()},
  async start(){
- let d=structuredClone(OLY)
+ let d=await liveData()
 
  displayProfile(d);const v=d.profile.visibility||{}
  for(const k of Object.keys(d))if(k!=='profile')d[k]=v[k]===false?[]:d[k].filter(x=>x.visible!==false)
@@ -20,15 +50,16 @@ const CareerStorage={
  return d
  },
  async send(x,email){
- location.href='mailto:'+email+'?subject='+encodeURIComponent('Kontak portofolio dari '+x.nama)+'&body='+encodeURIComponent(x.pesan+'\n\n'+x.nama+'\n'+x.kontak)},
- getBookmarks(){return JSON.parse(localStorage.getItem('oly-saved')||'[]')},
+ const r=await fetch(BASE+'pesan',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(x)})
+ if(!r.ok)throw Error('Gagal mengirim')
+ },getBookmarks(){return JSON.parse(localStorage.getItem('oly-saved')||'[]')},
  toggleBookmark(id){const x=this.getBookmarks(),k=String(id);localStorage.setItem('oly-saved',JSON.stringify(x.includes(k)?x.filter(i=>i!==k):x.concat(k)))}
 }
 window.CareerStorage=CareerStorage;window.THEME_KEY=THEME_KEY;
 function enhance(db){
  const q=s=>document.querySelector(s),p=db.profile,v=p.visibility||{}
  if(q('#mode')&&CareerStorage.live){
- q('#mode').textContent='Pesan akan masuk ke kotak masuk lokal Zyraa.'
+ q('#mode').textContent='Pesan akan masuk ke kotak masuk admin Zyraa.'
  q('#contactPageForm button').textContent='Kirim pesan'
  q('#contactPageForm').previousElementSibling.previousElementSibling.textContent='Kirim pesan'
 }
@@ -38,7 +69,7 @@ function enhance(db){
  for(const [k,s] of Object.entries({stats:'#heroStatsGrid',status:'.status-pill',social:'#heroSocialLinks',terminal:'#terminal'}))if(v[k]===false)q(s)?.classList.add('hidden')
  for(const [k,page] of Object.entries({skills:'skills',projects:'portfolio',about:'about',certificates:'certifications',experience:'experience',education:'education',blog:'blog',contact:'contact',cv:'cv'})){
  if(v[k]===false){document.querySelectorAll('a[href="'+page+'.html"]').forEach(a=>a.classList.add('hidden'));if(document.body.dataset.page===page)q('main').textContent='Bagian ini sedang disembunyikan.'}}
- document.querySelectorAll('a[href="CV-Zyraa.pdf"]').forEach(a=>{if(CareerStorage.live)a.setAttribute('href','CV-Zyraa.pdf?v='+Date.now())})
+ document.querySelectorAll('a[href*="CV-Zyraa.pdf"]').forEach(a=>{a.href=BASE+'CV-Zyraa.pdf?v='+currentRevision;if(v.cv===false)a.remove()})
  if(q('#heroAvatar')){
  if(!db.certificates.length&&db.education.length&&v.certificates!==false){
  const parent=q('#homeCertList').parentElement

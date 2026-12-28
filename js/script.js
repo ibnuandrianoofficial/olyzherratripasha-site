@@ -130,7 +130,7 @@ window.AppUI = {
     }
     if (footEl) {
       footEl.innerHTML = `<div class="container endbar">
-       <a href="https://olyzherratripasha.my.id/" aria-label="olyzherratripasha.my.id"><strong>Zyraa</strong></a><a href="contact.html">Kontak</a>
+       <a href="https://olyzherratripasha.my.id/" aria-label="olyzherratripasha.my.id"><strong>Zyraa</strong></a><a href="contact.html">Kontak</a><a href="admin.html" rel="nofollow">Admin</a>
        <button id="copyUrlBtn" aria-label="Salin tautan" title="Salin tautan"><i class="fa-regular fa-copy"></i></button>
        <button id="shareSiteBtn" aria-label="Bagikan" title="Bagikan"><i class="fa-solid fa-share-nodes"></i></button>
       </div>`;
@@ -169,7 +169,7 @@ window.AppUI = {
         return;
       }
       const items = [];
-      if(db.profile.visibility?.cv!==false&&('cv resume riwayat hidup '+db.profile.nama).toLowerCase().includes(term))items.push({type:'CV',title:db.profile.nama,href:'CV-Zyraa.pdf'});
+      if(db.profile.visibility?.cv!==false&&('cv resume riwayat hidup '+db.profile.nama).toLowerCase().includes(term))items.push({type:'CV',title:db.profile.nama,href:BASE+'CV-Zyraa.pdf?v='+currentRevision});
       for (const x of [...db.experience,...db.education])if(JSON.stringify(x).toLowerCase().includes(term))items.push({type:x.posisi?'Pengalaman':'Pendidikan',title:x.posisi||x.institusi,href:x.posisi?'experience.html':'education.html'});
       (db.projects || []).forEach(x => {
         if ((x.nama + x.deskripsi + (x.teknologi||[]).join(' ')).toLowerCase().includes(term)) {
