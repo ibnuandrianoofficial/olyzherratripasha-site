@@ -47,7 +47,11 @@ window.editAppearance=function(host,p,commit){
  input.oninput=()=>fn(type==='checkbox'?input.checked:input.value.trim());box.append(label);return input}
  host.innerHTML='<form class="card design-form"><h3>Identitas situs</h3><p>Kosongkan isian untuk kembali ke tampilan awal.</p><div class="grid-2" id="branding"></div><details><summary>Tampilkan atau sembunyikan</summary><div id="switches" class="grid-2"></div></details><hr><h3>Teks halaman</h3><p>Pilih halaman lalu ganti judul, keterangan, atau teks tombol. Untuk mengubah isi profil dan daftar, gunakan menu masing-masing.</p><select class="form-control" aria-label="Pilih halaman"></select><div id="texts"></div><div class="design-actions"><button class="btn btn-primary">Simpan tampilan</button> <button type="button" class="btn btn-outline">Batalkan</button></div></form>'
  const form=host.querySelector('form'),box=form.querySelector('#branding'),select=form.querySelector('select'),list=form.querySelector('#texts')
- for(const [k,t] of Object.entries({brand:'Nama di menu dan bagian bawah',mark:'Inisial logo',background:'Latar foto',accent:'Warna aksen'})){
+ const room=field(box,'Nama ruang admin',draft.room,val=>draft.room=val)
+ room.placeholder=document.body.dataset.roomDefault;room.maxLength=40;room.autocomplete='off'
+ const hide=field(box,'Sembunyikan nama ruang',draft.hideRoom===true,v=>{draft.hideRoom=v;room.disabled=v},'checkbox')
+ room.disabled=hide.checked
+  for(const [k,t] of Object.entries({brand:'Nama di menu dan bagian bawah',mark:'Inisial logo',background:'Latar foto',accent:'Warna aksen'})){
  const input=field(box,t,draft[k],v=>draft[k]=v)
  if(k==='brand'||k==='mark'){input.placeholder=k==='mark'?p.inisial:p.nama;input.maxLength=k==='mark'?3:32}
  else{input.placeholder='#D99B63';input.pattern='#[a-fA-F0-9]{6}';const picker=document.createElement('input');picker.type='color';picker.value=draft[k]||(k==='background'?'#34393d':'#f4ad72');picker.oninput=()=>{input.value=picker.value;input.oninput()};input.after(picker)}

@@ -49,3 +49,5 @@ body.dashboard{--paper:var(--surface);--wash:color-mix(in srgb,var(--identity) 9
 .dashboard .admin-content article.card button{margin:5px 5px 0 0}
 @media(max-width:600px){.entry-body{padding:22px}.entry-art{height:92px}#adminLoginWrap .entry-body h1{font-size:33px}.dashboard .entry-body .form-control{font-size:16px}.home-tools{grid-template-columns:1fr 1fr;gap:10px}.home-tools button{padding:16px 13px;font-size:13px}.dashboard .work-head{padding:21px}.dashboard .admin-topbar h2{max-width:42%;font-size:15px!important}.dashboard .admin-topbar .btn{padding:8px 10px}.dashboard .admin-content{padding:18px}.dashboard .work-head h1{font-size:30px}}
 @media(max-height:700px){.entry-art{height:76px}.entry-body{padding-top:17px;padding-bottom:17px}#adminLoginWrap .entry-body h1{margin-bottom:15px}}
+
+[data-room]{overflow-wrap:anywhere;white-space:normal}[data-room][hidden]{display:none!important}.admin-sidebar [data-room]{max-width:146px}.entry-body .entry-label{line-height:1.6}
