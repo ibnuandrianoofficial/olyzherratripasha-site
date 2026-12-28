@@ -37,7 +37,7 @@ async function reloadChanges(){
   if(!res.ok)throw Error()
   const state=await res.json()
   if(state.revision===revision){
-   syncBar.textContent='Online · Perubahan tersimpan langsung di situs dan CV'
+   syncBar.textContent=''
   }else if(changedLocally||el.querySelector('input:focus,select:focus,textarea:focus')){
    syncBar.textContent='Perangkat lain menyimpan perubahan. Salin isian Anda sebelum memuat ulang. '
    const btn=document.createElement('button');btn.className='btn btn-outline btn-sm';btn.textContent='Muat versi terbaru'
@@ -51,12 +51,12 @@ setInterval(reloadChanges,10000)
 window.addEventListener('focus',reloadChanges)
 function show(){
  changedLocally=false
- syncBar.textContent='Online · Perubahan tersimpan langsung di situs dan CV'
+ syncBar.textContent=''
  const cv=document.querySelector('.admin-topbar a[href^="CV-Zyraa.pdf"]')
  if(cv)cv.href='CV-Zyraa.pdf?v='+Date.now()
 
  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab))
- $('#adminTitle').textContent=$('[data-tab="'+tab+'"]').textContent
+ const folder=$('[data-tab="'+tab+'"]').closest('details');if(folder)folder.open=true;$('#adminTitle').textContent=$('[data-tab="'+tab+'"]').textContent
  if(tab==='design'){const before=structuredClone(db.profile.design?.show||{});editAppearance(el,db.profile,async()=>{
  try{
  const design=db.profile.design
@@ -67,10 +67,12 @@ function show(){
  })}
  else if(tab==='orders'){studio(el,db.services,info.orders,async orders=>{await api('orders',{orders});info.orders=orders},false)}
  else if(tab==='overview'){
- el.innerHTML='<div class="grid-3 dashboard-stats">'+[[info.views,'Halaman dibuka'],[db.projects.length,'Portofolio'],[info.messages.length,'Pesan']].map(([n,label])=>'<div class="card stat-card"><strong>'+n+'</strong>'+label+'</div>').join('')+'</div><br><article class="card"><h3>Cadangan konten</h3><p>Cadangan berisi konten dan media, kecuali unggahan CV. Simpan PDF asli secara terpisah. Pesan dan akun tidak disertakan.</p><br><a id="export" class="btn btn-primary" download="Konten-Zyraa.json">Unduh JSON</a><br><br><label>Pulihkan konten dari cadangan JSON milik Anda <input id="restore" type="file" accept=".json"></label></article>'
- el.insertAdjacentHTML('afterbegin','<div class="adminwelcome"><span class="eyebrow">Dashboard Zyraa</span><h1>Kelola portofolio</h1><p>Perubahan tersimpan langsung di olyzherratripasha.my.id.</p><div class="quick"><button class="btn btn-primary" data-open="pdf">CV &amp; unggahan</button><button class="btn btn-outline" data-open="experience">Pengalaman kerja</button><button class="btn btn-outline" data-open="profile">Profil &amp; foto</button><button class="btn btn-outline" data-open="orders">Pesanan studio</button></div></div>')
- el.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>document.querySelector('[data-tab="'+b.dataset.open+'"]').click())
- $('#export').href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}))
+ const items=[['profile','Profil & foto','◎'],['pdf','Kelola CV','▤'],['experience','Pengalaman','◷'],['projects','Portofolio','◇'],['design','Tampilan & teks','◐'],['visibility','Visibilitas','◉']] 
+ items.splice(3,0,['orders','Pesanan studio','▣'],['services','Layanan & tarif','≡'])
+ const unread=info.messages.filter(x=>!x.read).length
+ el.innerHTML='<div class="work-head"><svg class="entry-art" viewBox="0 0 440 126" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="440" height="130" fill="#432d43"/><circle cx="265" cy="88" r="62" fill="#ed9fa6"/><path d="M-10 100C90 -5 143 40 205 72S345 150 450 15V135H-10" fill="#98526e"/><path d="M-10 44C140 130 198 12 350 99L460 120V140H-10" fill="#693d60"/><path d="M-10 89Q98 143 253 91T449 92V140H-10" fill="#35283e"/><path d="M54 23v20M44 33h20M123 32v10M118 37h10M369 31v16M361 39h16" stroke="#ffdec4" stroke-width="2"/></svg><div><div class="entry-label">Ruang Kelopak</div><h1>Halo, Zyraa.</h1><button class="btn btn-primary btn-sm" data-open="messages">'+(unread?unread+' pesan baru':'Buka pesan')+'</button></div></div><div class="home-tools">'+items.map(([id,label,icon])=>'<button data-open="'+id+'"><span aria-hidden="true">'+icon+'<b>↗</b></span>'+label+'</button>').join('')+'</div><details class="backup"><summary>Cadangan konten</summary><p>Cadangan mencakup konten dan media. Simpan PDF unggahan secara terpisah.</p><a id="export" class="btn btn-outline btn-sm" download="Konten-Kelopak.json">Unduh cadangan</a><p>Pulihkan dari berkas JSON</p><input aria-label="Pulihkan cadangan" id="restore" type="file" accept=".json"></details>'
+  el.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>document.querySelector('[data-tab="'+b.dataset.open+'"]').click())
+ if(window.lastBackup)URL.revokeObjectURL(window.lastBackup);$('#export').href=window.lastBackup=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}))
  $('#restore').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!x.profile?.nama||!Object.keys(db).every(k=>k==='profile'||Array.isArray(x[k])))throw Error('Cadangan tidak lengkap.');if(confirm('Ganti konten saat ini dengan cadangan ini?')){db=x;save()}}catch(e){say(e)}}
  }else if(tab==='messages'){
  el.innerHTML=info.messages.map(m=>'<article class="card"><strong>'+esc(m.nama)+' • '+esc(m.kontak)+'</strong><p>'+esc(m.pesan)+'</p><small>'+esc(m.created_at)+'</small> <button class="btn btn-outline" data-read="'+m.id+'">'+(m.read?'Sudah dibaca':'Tandai dibaca')+'</button> <button class="btn" data-delete="'+m.id+'">Hapus</button></article>').join('')||'Belum ada pesan.'

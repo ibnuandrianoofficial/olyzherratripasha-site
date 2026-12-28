@@ -24,13 +24,19 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
 narrow.addEventListener('change',()=>menu(false))
 menu(false)
 const nav=panel.querySelector('nav')
-const sections={Ringkasan:['overview','messages'],Studio:['orders','services'],Portofolio:['profile','pdf','experience','education','skills','projects','gallery','documents','certificates','blog','faq','achievements','testimonials'],Pengaturan:['visibility','account']}
+const peek=find('#peek')
+ peek.onclick=()=>{const input=find('#loginPass'),see=input.type==='password';input.type=see?'text':'password';peek.setAttribute('aria-pressed',String(see));peek.setAttribute('aria-label',see?'Sembunyikan kata sandi':'Tampilkan kata sandi')}
+ const sections={"Utama": ["overview", "messages", "profile", "pdf", "experience", "projects", "orders"], "Konten lainnya": ["education", "skills", "gallery", "documents", "certificates", "blog", "faq", "achievements", "testimonials"], "Studio": ["services"], "Pengaturan": ["design", "visibility", "account"]}
 for(const [label,keys] of Object.entries(sections)){
- const tag=document.createElement('small');tag.textContent=label;nav.append(tag)
+ let box=nav
+ if(label!=='Utama'){
+ box=document.createElement('details')
+ const tag=document.createElement('summary');tag.textContent=label;box.append(tag);nav.append(box)
+ }
  for(const k of keys){
  const b=nav.querySelector('[data-tab="'+k+'"]')
- if(!b.querySelector('i'))b.insertAdjacentHTML('afterbegin','<i class="fa-solid fa-'+({orders:'book',services:'layer-group',gallery:'eye',documents:'file-lines',faq:'book',achievements:'trophy',testimonials:'people-group',account:'user'}[k]||'book')+'"></i>')
- nav.append(b)
+ if(!b.querySelector('i'))b.insertAdjacentHTML('afterbegin','<i class="fa-solid fa-'+({design:'eye',orders:'book',services:'layer-group',gallery:'eye',documents:'file-lines',faq:'book',achievements:'trophy',testimonials:'people-group',account:'user'}[k]||'book')+'"></i>')
+ box.append(b)
  }
 }
 nav.onclick=e=>{if(e.target.closest('[data-tab]')){menu(false);window.scrollTo(0,0)}}
