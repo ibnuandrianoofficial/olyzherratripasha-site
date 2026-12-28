@@ -12,10 +12,24 @@ function roomLabel(settings={}){
  document.querySelectorAll('[data-room]').forEach(x=>{x.hidden=hide;x.textContent=hide?'':name})
  document.title=login.querySelector('h1').textContent+' · '+(hide?'Admin':name)
 }
+let mailAvailable=false
+async function requestEmail(button,action,form){
+ const msg=form.querySelector('output')
+ if(!form.elements.user.reportValidity()||!form.elements.current?.reportValidity()&&action==='sendChange')return
+ button.disabled=true;msg.textContent='Mengirim…'
+ try{
+  await api(action,{user:form.elements.user.value,current:form.elements.current?.value})
+  msg.textContent=action==='sendChange'?'Periksa email baru Anda. OTP berlaku 10 menit.':'Jika alamat terdaftar, periksa email dan folder spam. OTP berlaku 10 menit.'
+  setTimeout(()=>button.disabled=false,60000)
+ }catch(e){msg.textContent=e.message;button.disabled=false}
+}
+$('#sendReset').onclick=e=>requestEmail(e.currentTarget,'sendReset',e.currentTarget.form)
 async function boot(){
  try{
  if(location.protocol==='file:')throw Error()
  const state=await api('state');roomLabel(state)
+ mailAvailable=!!state.emailOtp
+ if(mailAvailable){$('#sendReset').hidden=false;$('#codeLabel').textContent='OTP email atau kode pemulihan'}
  if(state.ok)return enter()
  
  }catch{roomLabel();$('#loginErr').textContent='Koneksi terputus. Muat ulang halaman.';$('#loginErr').classList.remove('hidden')}
@@ -111,8 +125,18 @@ function show(){
  if(info.customCV)el.querySelector('#autoCV').onclick=()=>applyCV(false)
 
  }else if(tab==='account'){
- el.innerHTML='<form class="card"><label>Email admin<input class="form-control" name="user" required value="'+esc(info.user)+'"></label><label>Kata sandi saat ini<input type="password" name="current" class="form-control" required autocomplete="current-password"></label><label>Kata sandi baru<input class="form-control" name="pass" type="password" minlength="10" required></label><button class="btn btn-primary">Perbarui akun</button></form>'
- el.querySelector('form').onsubmit=async e=>{e.preventDefault();try{await api('account',Object.fromEntries(new FormData(e.target)));await enter();say('Akun diperbarui.')}catch(e){say(e)}}
+ el.innerHTML='<form class="card account-form"><h3>Akun admin</h3><p>Alamat ini digunakan untuk masuk dan memulihkan akun. Email kontak di portofolio dikelola terpisah.</p><label>Email admin<input type="email" class="form-control" name="user" required autocomplete="username" value="'+esc(info.user)+'"></label><label>Kata sandi saat ini<input type="password" name="current" class="form-control" required autocomplete="current-password"></label><div id="newEmail" hidden><button type="button" class="btn btn-outline btn-sm">Kirim OTP ke email baru</button><label>OTP dari email baru<input class="form-control" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]{8}"></label></div><output aria-live="polite"></output><label>Kata sandi baru<input class="form-control" name="pass" type="password" minlength="10" maxlength="72" autocomplete="new-password"></label><button class="btn btn-primary">Simpan akun</button></form>'
+ const form=el.querySelector('form'),em=form.elements.user,otp=form.elements.code,group=$('#newEmail')
+ em.readOnly=!mailAvailable
+ function updateEmail(){
+  const changed=em.value.trim().toLowerCase()!==info.user.toLowerCase()
+  group.hidden=!changed;otp.disabled=!changed;otp.required=changed
+  form.elements.pass.required=!changed;form.elements.pass.placeholder=changed?'Kosongkan jika tetap memakai sandi saat ini':'Minimal 10 karakter'
+ }
+ em.oninput=()=>{otp.value='';updateEmail()};updateEmail()
+ group.querySelector('button').onclick=e=>requestEmail(e.currentTarget,'sendChange',form)
+ form.onsubmit=async e=>{e.preventDefault();updateEmail();if(!form.reportValidity())return
+ try{await api('account',Object.fromEntries(new FormData(form)));await enter();say('Akun diperbarui.')}catch(e){say(e)}}
  }else if(tab==='profile'){editor(db.profile);profilePortrait(el,db)}
  else{
  const arr=db[tab]||db.profile[tab]
@@ -172,7 +196,7 @@ recovery.querySelector('form').onsubmit=async e=>{
   $('#adminLoginForm').reset()
   $('#loginUser').value=data.user
   msg.textContent='Kata sandi diperbarui. Silakan masuk dengan kata sandi baru.'
-  login.querySelector('p').textContent=msg.textContent;recovery.open=false;$('#loginPass').focus()
+  recovery.open=false;$('#loginPass').focus();say('Kata sandi diperbarui. Masuk dengan sandi baru.')
  }catch(err){msg.textContent=err.message}
 }
 
