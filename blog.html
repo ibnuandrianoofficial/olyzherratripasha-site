@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog &amp; Catatan Kerja — Zyraa</title>
+  <meta name="description" content="Portofolio Zyraa, Staf Administrasi di Nob Studio Photo, Cirebon.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link href="css/site.css?v=16" rel="stylesheet">
+</head>
+<body data-page="blog">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="navbar" id="siteNavbar"></header>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Catatan Zyraa</span>
+        <h1>Blog &amp; Pengalaman Kerja</h1>
+        <p>Catatan seputar administrasi, pelayanan, dan pengalaman bekerja di studio foto.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="toolbar-row">
+          <div class="filter-group" id="blogFilters">
+            <button type="button" class="filter-btn active" data-cat="all">Semua</button>
+            <button type="button" class="filter-btn" data-cat="Administrasi">Administrasi</button>
+            <button type="button" class="filter-btn" data-cat="Pelayanan">Pelayanan</button>
+            <button type="button" class="filter-btn" data-cat="Karier">Karier</button>
+            <button type="button" class="filter-btn" data-cat="bookmarked"><i class="fa-solid fa-bookmark"></i> Tersimpan</button>
+          </div>
+          <div class="search-input-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="blogSearchInput" class="form-control" placeholder="Cari di sini…">
+          </div>
+        </div>
+        <div class="grid-2" id="blogGrid"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer" id="siteFooter"></footer>
+  <div class="modal-overlay" id="globalModal"><div class="modal-box"><div class="modal-head"><h3 id="globalModalTitle">Artikel</h3><button type="button" class="icon-btn" id="globalModalClose" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button></div><div class="modal-body" id="globalModalBody"></div></div></div>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></button>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="js/data.js?v=16"></script><script src="js/storage.js?v=16"></script>
+  <script src="js/script.js?v=16"></script>
+  <script src="js/blog.js?v=16"></script>
+</body>
+</html>

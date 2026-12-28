@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang Saya — Zyraa</title>
+  <meta name="description" content="Portofolio Zyraa, Staf Administrasi di Nob Studio Photo, Cirebon.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link href="css/site.css?v=16" rel="stylesheet">
+</head>
+<body data-page="about">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="navbar" id="siteNavbar"></header>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Profil Profesional</span>
+        <h1>Tentang Zyraa</h1>
+        <p id="aboutSubtitle">Saya lulusan SMK Ulil Albab yang bekerja di Nob Studio Photo sejak Oktober 2025.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container grid-2">
+        <article class="card reveal">
+          <h2 style="font-size:19px;margin-bottom:10px;">Profil dan Pengalaman</h2>
+          <p id="aboutRingkasan" style="color:var(--text-muted);margin-bottom:16px;"></p>
+          <h3 style="font-size:16px;margin-bottom:6px;color:var(--accent-hi);">Tujuan Profesional</h3>
+          <p id="aboutVision" style="color:var(--text-muted);"></p>
+        </article>
+        <article class="card reveal">
+          <h2 style="font-size:19px;margin-bottom:10px;">Fokus Karier</h2>
+          <h3 style="font-size:14.5px;margin-bottom:6px;">Misi Utama</h3>
+          <ul class="bullets" id="aboutMission" style="margin-bottom:16px;"></ul>
+          <h3 style="font-size:14.5px;margin-bottom:6px;">Target Karier</h3>
+          <ul class="bullets" id="aboutGoals"></ul>
+        </article>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container grid-2">
+        <article class="card reveal">
+          <h2 style="font-size:18px;margin-bottom:12px;"><i class="fa-solid fa-laptop-code" style="color:var(--accent-hi);"></i> Keahlian Teknis</h2>
+          <ul class="bullets" id="aboutHardSkills"></ul>
+        </article>
+        <article class="card reveal">
+          <h2 style="font-size:18px;margin-bottom:12px;"><i class="fa-solid fa-people-group" style="color:var(--success);"></i> Keterampilan Interpersonal</h2>
+          <ul class="bullets" id="aboutSoftSkills"></ul>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="footer" id="siteFooter"></footer>
+  <div class="modal-overlay" id="globalModal"><div class="modal-box"><div class="modal-head"><h3 id="globalModalTitle">Detail</h3><button type="button" class="icon-btn" id="globalModalClose" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button></div><div class="modal-body" id="globalModalBody"></div></div></div>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></button>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="js/data.js?v=16"></script><script src="js/storage.js?v=16"></script>
+  <script src="js/script.js?v=16"></script>
+</body>
+</html>

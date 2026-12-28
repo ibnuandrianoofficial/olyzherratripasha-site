@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keahlian &amp; Keterampilan — Zyraa</title>
+  <meta name="description" content="Portofolio Zyraa, Staf Administrasi di Nob Studio Photo, Cirebon.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link href="css/site.css?v=16" rel="stylesheet">
+</head>
+<body data-page="skills">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="navbar" id="siteNavbar"></header>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Keterampilan</span>
+        <h1>Keahlian Saya</h1>
+        <p>Keterampilan yang saya gunakan untuk mengelola data, melayani pelanggan, dan menyunting foto.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="grid-4" id="skillsSummaryStats" style="margin-bottom:28px;"></div>
+        <div class="toolbar-row">
+          <div class="filter-group" id="skillFilterBtns">
+            <button type="button" class="filter-btn active" data-cat="all">Semua</button>
+            <button type="button" class="filter-btn" data-cat="Administrasi">Administrasi</button>
+            <button type="button" class="filter-btn" data-cat="Keuangan">Keuangan</button>
+            <button type="button" class="filter-btn" data-cat="Pelayanan">Pelayanan</button>
+            <button type="button" class="filter-btn" data-cat="Perangkat">Perangkat</button>
+            <button type="button" class="filter-btn" data-cat="Visual">Visual</button>
+          </div>
+          <div class="search-input-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="skillSearchInput" class="form-control" placeholder="Cari di sini…">
+          </div>
+        </div>
+        <div class="grid-3" id="skillsGrid"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer" id="siteFooter"></footer>
+  <div class="modal-overlay" id="globalModal"><div class="modal-box"><div class="modal-head"><h3 id="globalModalTitle">Detail</h3><button type="button" class="icon-btn" id="globalModalClose" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button></div><div class="modal-body" id="globalModalBody"></div></div></div>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></button>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="js/data.js?v=16"></script><script src="js/storage.js?v=16"></script>
+  <script src="js/script.js?v=16"></script>
+</body>
+</html>

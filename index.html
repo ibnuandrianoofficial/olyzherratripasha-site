@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Zyraa — Staf Administrasi</title>
+  <meta name="description" content="Portofolio Zyraa, Staf Administrasi di Nob Studio Photo, Cirebon.">
+  <meta name="author" content="Zyraa">
+  <meta name="theme-color" content="#15191c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zyraa — Portofolio Administrasi &amp; DKV">
+  <meta property="og:description" content="Portofolio Zyraa, Staf Administrasi di Nob Studio Photo, Cirebon.">
+  <meta property="og:image" content="oly.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="manifest" href="manifest.json">
+  <link href="css/site.css?v=16" rel="stylesheet">
+</head>
+<body data-page="home">
+  <div class="reading-progress" id="readingProgress"></div>
+  <header class="navbar" id="siteNavbar"></header>
+  <main>
+    <!-- Hero 5-Second Clarity -->
+    <section class="hero-wrap">
+  <div class="container hero-grid">
+    <div class="intro">
+      <div class="kicker">Portofolio · Cirebon</div>
+      <h1 id="heroHeadline">Zyraa</h1>
+      <h2 id="heroStatus">Staf Administrasi</h2>
+      <p class="study"><span id="heroCampus"></span> · <span id="heroProdi"></span></p>
+      <p class="hero-summary" id="heroSummary">Di Nob Studio Photo, saya mencatat transaksi harian, menyusun laporan keuangan sederhana, dan melayani pelanggan. Saya juga menyunting foto sesuai target harian studio.</p>
+      <div class="status-pill"><span class="dot-live"></span><span id="heroAvailability"></span></div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="CV-Zyraa.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i>Lihat CV</a>
+        <a class="btn btn-outline" href="portfolio.html">Lihat Portofolio</a>
+        <a class="btn btn-ghost" href="contact.html">Hubungi Saya</a>
+      </div>
+      <div id="heroStatsGrid"></div>
+    </div>
+    <aside class="portrait">
+      <div class="frame"><img id="heroAvatar" width="434" height="580" alt="Potret Zyraa" ><small>Zyraa · Cirebon</small></div>
+      <div id="heroSocialLinks"></div>
+    </aside>
+  </div>
+  <div class="ribbon"><div id="track"></div><button id="pause" type="button" aria-label="Jeda gerakan" aria-pressed="false">Ⅱ</button></div>
+  <nav class="container shortcuts" aria-label="Jelajahi profil"><small>Jelajahi profil</small><a href="education.html">Pendidikan</a><a href="experience.html">Pengalaman</a><a href="skills.html">Keahlian</a><a href="contact.html">Kontak</a></nav>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="portrait-key" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -4 2 2 0 2.55"/></filter></defs></svg>
+</section>
+    <!-- Skill Highlights -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Kompetensi Teknis</span>
+            <h2 class="section-title">Keahlian Utama</h2>
+          </div>
+          <a href="skills.html" class="btn btn-outline btn-sm">Semua Keahlian <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="grid-3" id="homeSkillsGrid"></div>
+      </div>
+    </section>
+    <!-- Featured Projects -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Portofolio Unggulan</span>
+            <h2 class="section-title">Simulasi Kerja Studio</h2>
+          </div>
+          <a href="portfolio.html" class="btn btn-outline btn-sm">Semua simulasi <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="grid-3" id="homeProjectsGrid"></div>
+      </div>
+    </section>
+    <!-- Experience & Certifications Summary -->
+    <section class="section section-alt">
+      <div class="container grid-2">
+        <div>
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Rekam Jejak</span>
+              <h2 class="section-title">Pengalaman Kerja</h2>
+            </div>
+            <a href="experience.html" class="btn btn-outline btn-sm">Detail</a>
+          </div>
+          <div class="timeline" id="homeExpList"></div>
+        </div>
+        <div>
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Kredensial</span>
+              <h2 class="section-title">Sertifikasi</h2>
+            </div>
+            <a href="certifications.html" class="btn btn-outline btn-sm">Detail</a>
+          </div>
+          <div style="display:grid;gap:14px;" id="homeCertList"></div>
+        </div>
+      </div>
+    </section>
+    <details class="container more-info"><summary>Informasi lainnya</summary>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Rekam Jejak</span>
+            <h2 class="section-title">Pencapaian</h2>
+          </div>
+        </div>
+        <div class="grid-3" id="homeAchievementsGrid" style="margin-bottom:24px;"></div>
+        <div class="grid-2" id="homeTestimonialsGrid"></div>
+      </div>
+    </section>
+    <!-- FAQ -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Informasi Rekrutmen</span>
+            <h2 class="section-title">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+          </div>
+        </div>
+        <div id="homeFaqList"></div>
+      </div>
+    </section>
+  <div class="container"><div id="terminal" class="card"></div></div></details></main>
+  <footer class="footer" id="siteFooter"></footer>
+  <div class="modal-overlay" id="globalModal"><div class="modal-box"><div class="modal-head"><h3 id="globalModalTitle">Detail</h3><button type="button" class="icon-btn" id="globalModalClose" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button></div><div class="modal-body" id="globalModalBody"></div></div></div>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></button>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="js/data.js?v=16"></script><script src="js/storage.js?v=16"></script>
+  <script src="js/script.js?v=16"></script>
+</body>
+</html>
