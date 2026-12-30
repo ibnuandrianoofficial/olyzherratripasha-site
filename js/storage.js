@@ -96,7 +96,7 @@ function filters(d){
 function desk(db){
 const box=document.querySelector('#terminal')
 if(!box||db.profile.visibility.terminal===false)return
-const map={profil:db.profile.ringkasan,keahlian:db.skills.map(x=>x.nama).join(' • '),pengalaman:db.experience.map(x=>x.instansi+' / '+x.posisi+' / '+x.periode).join('\n'),kontak:db.profile.email+' • '+db.profile.whatsapp}
+const map={profil:db.profile.ringkasan,keahlian:db.skills.map(x=>x.nama).join(' • '),pengalaman:db.experience.map(x=>x.instansi+' / '+x.posisi+' / '+x.periode).join('\n'),kontak:db.profile.email}
 box.innerHTML='<span class="eyebrow">Zyraa / Info cepat</span><p id="output"></p><div class="hero-actions"></div>'
 for(const [k,t] of Object.entries(map)){const b=document.createElement('button');b.className='btn btn-outline btn-sm';b.textContent=k;b.onclick=()=>box.querySelector('p').textContent=t;box.lastChild.append(b)}
 box.querySelector('button').click()

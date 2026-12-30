@@ -7,14 +7,14 @@ async function resume(s,source){
  const [pg]=await doc.copyPages(pdf,[0]);pg.node.delete(PDFName.of('Annots'));pg.node.delete(PDFName.of('AA'));doc.addPage(pg)
  }else{
  const pg=doc.addPage([595.28,841.89]),reg=await doc.embedFont(StandardFonts.Helvetica),bold=await doc.embedFont(StandardFonts.HelveticaBold)
- const p=s.profile,v={...p.visibility,...p.design?.show},ib=location.hostname.startsWith('ibnu'),rows=[]
+ const p=s.profile,v={...p.visibility,...p.design?.show},rows=[]
  const clean=t=>String(t||'').replace(/\s+/g,' ').trim().replace(/[^\x20-\x7E\u00A0-\u00FF–—‘’“”•…]/gu,' ')
  const row=(t,b=false,size=1,gap=0,color=false)=>{if(t)rows.push({t:clean(t),font:b?bold:reg,size,gap,color})}
  const title=t=>row(t.toUpperCase(),true,1.08,.72,true)
  const join=a=>a.filter(Boolean).join('  |  ')
  row(p.cv_name||p.nama,true,2.05,0,true)
  row(p.status,true,1.13,.1)
- row(join([v.email!==false&&p.email,!ib&&v.cvPhone!==false&&p.whatsapp,v.cvAddress!==false&&(ib?'Kabupaten Tangerang':p.lokasi)]),false,.96,.2)
+ row(join([v.email!==false&&p.email]),false,.96,.2)
  row(join([location.hostname,...['github','linkedin'].map(k=>v[k]!==false&&p[k]?.replace(/^https:\/\/(www\.)?/,''))]),false,.91)
  title('Profil');row(p.cv_summary||p.ringkasan)
  const list=k=>v[k]===false?[]:s[k].filter(x=>x.visible!==false)

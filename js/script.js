@@ -240,9 +240,7 @@ document.getElementById('heroProdi').textContent=p.prodi;
     if (!p.avatar || vis.photo===false) av.closest('.portrait').classList.add('hidden')
     else av.src=p.avatar
     if(p.avatar){av.style.objectPosition=(p.x??50)+'% '+(p.y??36)+'%';av.style.transformOrigin=av.style.objectPosition;av.style.transform='scale('+((p.zoom??100)/100)+')'}
-    const wa = '62' + (p.whatsapp || '').replace(/[^0-9]/g, '').replace(/^0+/, '');
     document.getElementById('heroSocialLinks').innerHTML = `
-      <a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
 <a href="mailto:${esc(p.email)}" class="btn btn-outline btn-sm"><i class="fa-regular fa-envelope"></i>Email</a>
 
 ${["github","linkedin"].filter(k=>p[k]).map(k=>`<a class="btn btn-outline btn-sm" href="${esc(p[k])}">${k}</a>`).join("")}
@@ -418,7 +416,7 @@ ${s.level ? `<div class="prog-bar"><div class="prog-fill" style="width:${Number(
           <div class="timeline-head">
             <div>
               <h2 style="font-size:18px;">${esc(ex.posisi)}</h2>
-              <div style="color:var(--accent-hi);font-weight:600;font-size:14px;">${esc(ex.instansi)} ${ex.lokasi?'— '+esc(ex.lokasi):''}</div>
+              <div style="color:var(--accent-hi);font-weight:600;font-size:14px;">${esc(ex.instansi)}</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <span class="badge badge-accent">${esc(ex.kategori)}</span>
@@ -494,14 +492,11 @@ ${s.level ? `<div class="prog-bar"><div class="prog-fill" style="width:${Number(
 
   const renderContactPage = (db) => {
     const p = db.profile;
-    const wa = '62' + (p.whatsapp || '').replace(/[^0-9]/g, '').replace(/^0+/, '');
     document.getElementById('contactCardsCol').innerHTML = `
       <a href="https://olyzherratripasha.my.id/" class="card"><strong>Portofolio</strong><p style="overflow-wrap:anywhere">olyzherratripasha.my.id</p></a>
       <a href="mailto:${esc(p.email)}" class="card"><strong>Email Resmi</strong><p style="color:var(--accent-hi);">${esc(p.email)}</p></a>
-      <a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener" class="card"><strong>WhatsApp</strong><p style="color:var(--accent-hi);">${esc(p.whatsapp)}</p></a>
 
 
-      <div class="card"><strong>Lokasi</strong><p style="color:var(--text-muted);">${esc(p.lokasi)}</p></div>
     `;
 
 document.getElementById('contactPageForm')?.addEventListener('submit', async (e) => {

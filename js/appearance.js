@@ -12,7 +12,7 @@ function scan(doc,cb){
  for(const e of doc.querySelectorAll('[placeholder]'))cb(e.placeholder,v=>e.placeholder=v)
  cb(doc.title,v=>doc.title=v)
 }
-const options={kicker:'Label di atas nama',study:'Pendidikan pada beranda',caption:'Keterangan foto',shortcuts:'Pintasan',more:'Informasi lainnya',buttons:'Tombol utama',search:'Pencarian',track:'Daftar keahlian bergerak',email:'Email',github:'GitHub',linkedin:'LinkedIn',cvAddress:'Lokasi di CV',cvPhone:'Telepon di CV'}
+const options={kicker:'Label di atas nama',study:'Pendidikan pada beranda',caption:'Keterangan foto',shortcuts:'Pintasan',more:'Informasi lainnya',buttons:'Tombol utama',search:'Pencarian',track:'Daftar keahlian bergerak',email:'Email',github:'GitHub',linkedin:'LinkedIn'}
 const selectors={kicker:'.kicker',study:'.study',caption:'.frame small',shortcuts:'.shortcuts',more:'.more-info',buttons:'.hero-actions',search:'#globalSearchBtn',track:'#track,.skills-track,.marquee',email:'a[href^="mailto:"]'}
 window.applyAppearance=function(db){
  const p=db.profile,design=p.design||{},v=design.show||{},labels=design.labels||{},page=getPage(),vis=p.visibility
@@ -30,7 +30,7 @@ window.applyAppearance=function(db){
  const b=document.createElement('strong');b.textContent=k==='github'?'GitHub':'LinkedIn'
  const text=document.createElement('p');text.textContent=p[k].replace(/^https:\/\/(www\.)?/,'');link.append(b,text);root.append(link)}
  }
- if(vis.contact===false)document.querySelectorAll('#heroSocialLinks,a[href^="mailto:"],a[href*="wa.me/"]').forEach(e=>e.remove())
+ if(vis.contact===false)document.querySelectorAll('#heroSocialLinks,a[href^="mailto:"]').forEach(e=>e.remove())
  if(vis.education===false)document.querySelectorAll('.study').forEach(e=>e.remove())
  if(vis.projects===false&&page==='demo')document.querySelector('main').textContent='Bagian ini sedang disembunyikan.'
  if(vis.search===false||v.search===false)document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')e.stopImmediatePropagation()},true)
@@ -56,7 +56,7 @@ window.editAppearance=function(host,p,commit){
  if(k==='brand'||k==='mark'){input.placeholder=k==='mark'?p.inisial:p.nama;input.maxLength=k==='mark'?3:32}
  else{input.placeholder='#D99B63';input.pattern='#[a-fA-F0-9]{6}';const picker=document.createElement('input');picker.type='color';picker.value=draft[k]||(k==='background'?'#34393d':'#f4ad72');picker.oninput=()=>{input.value=picker.value;input.oninput()};input.after(picker)}
  }
- for(const [k,t] of Object.entries(options))if(k!=='cvPhone'||location.hostname.startsWith('oly'))field(form.querySelector('#switches'),t,draft.show[k]!==false,val=>draft.show[k]=val,'checkbox')
+ for(const [k,t] of Object.entries(options)) field(form.querySelector('#switches'),t,draft.show[k]!==false,val=>draft.show[k]=val,'checkbox')
  for(const [k,t] of Object.entries({common:'Menu dan label umum',...pages}))select.add(new Option(t,k))
  select.onchange=async()=>{
  const key=select.value;let words=new Set(common)
